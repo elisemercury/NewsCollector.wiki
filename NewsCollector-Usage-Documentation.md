@@ -1,18 +1,18 @@
-# Python NewsCollector - Usage Dcoumentation
+# :newspaper: Python NewsCollector - Usage Documentation
 
 ## What is NewsCollector?
 
-NewsCollector is a Python algorihm for automated collection and comparison of news articles, as well as the generation of an HTML newsletter with thecollected content.
+NewsCollector is a Python algorithm for automated collection and comparison of news articles, as well as auto-generation of an HTML newsletter from the collected content.
 
-*What is the value of NewsCollector?*
+#### Why NewsCollector?
 
 As the internet has grown, the available **sources of information at our disposal have grown**. Nowadays, if you want to update yourself with the most important news of the day, you have a **vast variety news sources** to choose from. Since we have that many news sources at our disposal, instead of manually going through all the news content…
 
-With the NewsCollector, we can let **automation** pick the top news stories from various newspapers for us, and nicely combine them into a single,  nicely looking newsletter.
+:point_right: With NewsCollector, we can let **automation** pick the top news stories from various newspapers for us, and nicely combine them into a single,  nicely looking newsletter.
 
-**This let's us save valuable minutes of our time and makes sure we instantly get access to news that is actually relevant.**
+:point_right: This let's us save valuable minutes of our time and makes sure we instantly get access to news that is actually relevant.
 
-:newspaper: Read more about how the algorithm of the News Collector works in [my Medium article](TBD).
+> :closed_book: Read more about how the algorithm of NewsCollector works in [my Medium article](TBD).
 
 ## How does NewsCollector work?
 
@@ -22,9 +22,9 @@ As input, we need to provide a list of news RSS source links and the NewsCollect
 * Comparison of the scraped articles on similarity
 * Fomatting and rendering of the final newsletter
 
-If it finds **multiple** articles from **different sources** covering similar topics, these will be considered as being **relevant articles** ("breaking neews") and inlcude them in the output newsletter.
+If it finds **multiple** articles from **different sources** covering similar topics, these will be considered as being **relevant articles** and include them in the output newsletter.
 
-:newspaper: Read more about how the algorithm of the News Collector works in [my Medium article](TBD).
+> :closed_book: Read more about how the algorithm of NewsCollector works in [my Medium article](TBD).
 
 ## Basic Usage
 
@@ -39,7 +39,7 @@ newsletter.create()
 
 This will run the full NewsCollector pipeline by scraping the sources from the `sources.json` file and outputting the HTML newsletter. The `sources` parameter is required and has to be provided as Python `string`.
 
-The `sources.json` file must contain a JSON formattede collection of RSS links to various online news providers. The more different news sources provided, the better NewsCollector will be able to caputre relevant articles. You can view the sample `sources.json` file [here](https://github.com/elisemercury/news-collector/blob/main/sources.json).
+The `sources.json` file must contain a JSON formatted collection of RSS links from various online news providers. The more different news sources provided, the better NewsCollector will be able to caputre relevant articles. You can view the sample `sources.json` file [here](https://github.com/elisemercury/news-collector/blob/main/sources.json).
 
 ## CLI Usage
 
@@ -63,7 +63,7 @@ View a full sample newsletter in PDF format [here](https://github.com/elisemercu
 You can customize the NewsCollector algorithm with the following optional parameters:
 
 ```Python
-newsletter = NewsCollector(sources, news_name="Daily News", news_date="2023-01-22", 
+newsletter = NewsCollector(sources, news_name="Daily News", news_date=date.today(), 
                            template='newsletter.html', output_filename='default')
 ```
 
@@ -88,13 +88,13 @@ The articles will be scraped if their `publishedDate` in the RSS feed correspond
 
 The HTML template NewsCollector will use to generate the output HTML newsletter. 
 
-You can use the default template `newsletter.html` included in the repository, or use your own custom template. The template used by NewsCollector must be located within the `\templates` folder of the working directory (see **"Path Structure"** for more detail son the directory structures required by NewsCollector).
+You can use the default template `newsletter.html` included in the repository, or use your own custom template. The template used by NewsCollector must be located within the `\templates` folder of the working directory (see **"Path Structure"** section for more details on the directory structures required by NewsCollector).
 
 ***Using a custom template***
 
 When using a custom template, it should include standardized variable placeholders in certain positions within the HTML file. Upon rendering the newsletter, these placeholders will be filled by NewsCollector with the respective relevant article content it found. 
 
-Variable placeholders should be surrounded by double curly brackets `{{ }}` as is done with Flask's `render_template()` function. You can read mor about this in [Flask's documentation](https://flask.palletsprojects.com/en/2.2.x/quickstart/#rendering-templates).
+Variable placeholders should be surrounded by double curly brackets `{{ }}` as is done with Flask's `render_template()` function. You can read more about this in [Flask's documentation](https://flask.palletsprojects.com/en/2.2.x/quickstart/#rendering-templates).
 
 Placeholder variables include the following:  
 `{{news_name}}`, `{{news_date}}`, `{{sourceXX}}`, `{{urlXX}}`, `{{picXX}}`, `{{titleXX}}`, `{{bodyXX}}`, `{{clusterXX_Y_source}}` and `{{clusterXX_Y_url}}`
@@ -109,31 +109,29 @@ For more details, I suggest looking into the default example template `newslette
 
 ### output_filename (str)
 
-The filename of the output HTML newsletter. By default, NewsCollector will output an HTML file with the filename which will include the respective date: `newsletter_<news_date>.html`, where `<news_date>` is replaced by the value of the parameter. 
+The filename of the output HTML newsletter. By default, NewsCollector will output an HTML file with the filename which will include the respective date: `newsletter_<news_date>.html`, where `<news_date>` is replaced by the value of the parameter. As an example, the following would be the output newsletter filename for the 22nd of January: `newsletter_2023-01-22.html`.
 
-As an example, the following would be the output newsletter filename for the 22nd of January: `newsletter_2023-01-22.html`.
+You can set a custom output name by defining the `outout_filename` parameter to any string. Make sure to include `.html` in the filename so that the HTML newsletter can be properly rendered.
 
 ## Path Structure
 
-NewsCollector makes use of a specific path strcuture when generating its newsletter. The strcuture sould look as following:
+NewsCollector makes use of a specific path structure when generating its newsletter. The structure should look as following:
 
 ```
 - news-collector\
+  newscollector.py
   - templates\
-    - images\
-      logo.png
     newsletter.html
     newsletter.css
-  newscollector.py
+    - images\
+      logo.png
 ```
 
 Whether you use the standard `newsletter.html` template or use a custom template, it must be located within the `\templates` directory as this is the folder NewsCollector will use to search for the template. 
 
 When using the standard template, the `newsletter.css` file, as well as the `logo.png` file must be located within the `templates\` folder as well.
 
--------
-
-:newspaper: Read more about how the algorithm of the News Collector works in [my Medium article](TBD).
+> :closed_book: Read more about how the algorithm of NewsCollector works in [my Medium article](TBD).
 
 -------
 
