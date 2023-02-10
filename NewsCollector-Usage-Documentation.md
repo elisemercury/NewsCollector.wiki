@@ -69,13 +69,13 @@ newsletter = NewsCollector(sources='sources.json', news_name='Daily News Update'
 
 | Parameter | Type | Default Value | Other Values |
 | ------ | :---: | :---: | ------ | 
-| [sources](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#sources) | `str` | `'sources.json'` | filename of any `json` sources file |
-| [news_name](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#news_name) | `str` | `'Daily News Update'` | any str |
-| [news_date](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#news_date) | `str` | `date.today()` | any string in date format `'YYYY-MM-DD'` |
-| [template](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#template) | `str` | `'newsletter.html'` | filename of any `html` template |
-| [output_filename](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#output_filename) | `str` | `'newsletter_YYYY-MM-DD.html'` | filename/-path to be used for the output `html` |
-| [auto_open](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#auto_open) | `bool` | `False` | `True` |
-| [return_detailed](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#return_detailed) | `bool` | `False` | `True` |
+| [sources](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#sources-str) | `str` | `'sources.json'` | filename of any `json` sources file |
+| [news_name](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#news_name-str) | `str` | `'Daily News Update'` | any str |
+| [news_date](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#news_date-str) | `str` | `date.today()` | any string in date format `'YYYY-MM-DD'` |
+| [template](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#template-str) | `str` | `'newsletter.html'` | filename of any `html` template |
+| [output_filename](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#output_filename-str) | `str` | `'newsletter_YYYY-MM-DD.html'` | filename/-path to be used for the output `html` |
+| [auto_open](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#auto_open-bool) | `bool` | `False` | `True` |
+| [return_detailed](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#return_detailed-bool) | `bool` | `False` | `True` |
 
 ### sources (str)
 
