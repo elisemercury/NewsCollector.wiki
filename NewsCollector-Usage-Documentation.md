@@ -149,21 +149,21 @@ Choose whether NewsCollector should open the output newsletter in your browser a
 
 ### return_detailed (bool)
 
-Choose whether NewsCollector should return more detailed data about the process. By default, it is set to False.
+Choose whether NewsCollector should return more detailed data about. By default, it is set to `False`.
 
-By default, NewsCollector will output the path where the output newsletter has been generated. You can set `return_detailed` to `True` and NewCollector will also return the article clusters it found, as well as the clusters it featured in the newsletter. 
+Set `return_detailed` to `True` and NewsCollector will additionally return the article clusters it found, as well as the clusters it featured in the newsletter. 
 
 ```Python
 from newscollector import *
 
 newsletter = NewsCollector()
-output_path, clusters, featured_clusters  = newsletter.create()
+output, clusters, featured_clusters  = newsletter.create()
 ```
 
 `clusters` contains a collection of all article clusters that were found by NewsCollector. 
 `featured_clusters` are the filtered clusters and include only clusters that contain at least 2 different news sources i. e. considered as being more relevant news. 
 
-You can easily make use of the clusters and featured clusters and include them in your own processing steps or front end.
+Use `clusters` and `featured_clusters` to include the raw NewsCollector output in your own processing steps or front end.
 
 ```
 clusters
@@ -180,8 +180,6 @@ clusters
          ... }]
    {1: ... }
 ```
-
-
 
 ## Path Structure
 
