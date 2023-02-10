@@ -64,7 +64,7 @@ You can customize the NewsCollector algorithm with the following **optional para
 ```Python
 newsletter = NewsCollector(sources='sources.json', news_name='Daily News Update', news_date=date.today(), 
                            template='newsletter.html', output_filename='default', auto_open=False,
-                           return_detailed=False)
+                           return_details=False)
 ```
 
 | Parameter | Type | Default Value | Other Values |
@@ -75,7 +75,7 @@ newsletter = NewsCollector(sources='sources.json', news_name='Daily News Update'
 | [template](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#template-str) | `str` | `'newsletter.html'` | filename of any `html` template |
 | [output_filename](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#output_filename-str) | `str` | `'newsletter_YYYY-MM-DD.html'` | filename/-path to be used for the output `html` |
 | [auto_open](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#auto_open-bool) | `bool` | `False` | `True` |
-| [return_detailed](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#return_detailed-bool) | `bool` | `False` | `True` |
+| [return_details](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#return_detailed-bool) | `bool` | `False` | `True` |
 
 ### sources (str)
 
@@ -147,16 +147,16 @@ If the given output path does not exist, the required folder will be created by 
 
 Choose whether NewsCollector should open the output newsletter in your browser after it completed. By default, it is set to False.
 
-### return_detailed (bool)
+### return_details (bool)
 
 Choose whether NewsCollector should return more detailed data about. By default, it is set to `False`.
 
-Set `return_detailed` to `True` and NewsCollector will additionally return the article clusters it found, as well as the clusters it featured in the newsletter. 
+Set `return_details` to `True` and NewsCollector will additionally return the article clusters it found, as well as the clusters it featured in the newsletter. 
 
 ```Python
 from newscollector import *
 
-newsletter = NewsCollector()
+newsletter = NewsCollector(return_details=True)
 output, clusters, featured_clusters  = newsletter.create()
 ```
 
