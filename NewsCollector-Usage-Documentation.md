@@ -75,7 +75,7 @@ newsletter = NewsCollector(sources='sources.json', news_name='Daily News Update'
 | [template](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#template-str) | `str` | `'newsletter.html'` | filename of any `html` template |
 | [output_filename](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#output_filename-str) | `str` | `'newsletter_YYYY-MM-DD.html'` | filename/-path to be used for the output `html` |
 | [auto_open](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#auto_open-bool) | `bool` | `False` | `True` |
-| [return_details](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#return_detailed-bool) | `bool` | `False` | `True` |
+| [return_details](https://github.com/elisemercury/NewsCollector/wiki/NewsCollector-Usage-Documentation/#return_details-bool) | `bool` | `False` | `True` |
 
 ### sources (str)
 
